@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Modal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: sans-serif;
+      min-height: 100vh;
+      background: #f4f4f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #openBtn {
+      padding: 10px 24px;
+      font-size: 15px;
+      font-weight: 500;
+      background: #fff;
+      color: #111;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.1s;
+    }
+    #openBtn:hover { background: #f0f0ee; }
+    #openBtn:active { transform: scale(0.98); }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 88%;
+      max-width: 360px;
+      border-radius: 12px;
+      border: 1px solid #e5e5e3;
+      padding: 28px 28px 24px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #ccc;
+      background: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #666;
+      font-size: 16px;
+      transition: background 0.15s;
+    }
+    .modal-close:hover { background: #f0f0ee; color: #111; }
+
+    .modal-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: #e6f1fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .modal-icon i { font-size: 20px; color: #185fa5; }
+
+    .modal-box h3 {
+      font-size: 16px;
+      font-weight: 500;
+      color: #111;
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .btn-secondary {
+      padding: 8px 16px;
+      font-size: 14px;
+      background: none;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      color: #666;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-secondary:hover { background: #f0f0ee; }
+
+    .btn-primary {
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      background: #111;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+  </style>
+</head>
+<body>
+
+  <button id="openBtn">
+    <i class="ti ti-layout-grid"></i>
+    Open modal
+  </button>
+
+  <div id="modal" class="modal-overlay">
+    <div class="modal-box">
+      <button id="closeBtn" class="modal-close" aria-label="Close modal">
+        <i class="ti ti-x"></i>
+      </button>
+
+      <div class="modal-icon">
+        <i class="ti ti-bell"></i>
+      </div>
+
+      <h3>Hello there!</h3>
+      <p>This is a modal popup. Click outside or press Escape to dismiss it.</p>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelBtn">Cancel</button>
+        <button class="btn-primary">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById("openBtn");
+    const modal = document.getElementById("modal");
+    const closeBtn = document.getElementById("closeBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+
+    function openModal() { modal.classList.add("show"); }
+    function closeModal() { modal.classList.remove("show"); }
+
+    openBtn.addEventListener("click", openModal);
+    closeBtn.addEventListener("click", closeModal);
+    cancelBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", function(event) {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") closeModal();
+    });
+  </script>
+
+</body>
+</html>
